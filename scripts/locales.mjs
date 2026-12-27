@@ -26,3 +26,24 @@ export const languages=[
   {id:'zh-TW',prefix:'zh-TW/',label:'繁體中文',ui:tw,folder:'zh-TW'},
   {id:'en',prefix:'en/',label:'English',ui:en,folder:'en'}
 ];
+
+export const hugoLinks={source:'https://github.com/dreamay/hugo-theme-pine',releases:'https://github.com/dreamay/hugo-theme-pine/releases',demo:'https://hugo.mxsong.com/'};
+const platformCN={platformChoice:'选择博客生成器',platformDescriptions:{hexo:'Node.js + Hexo，现有 Pine 技术博客主题。',hugo:'Hugo 原生 Go 模板，无需 Node.js，独立维护。'},initialSearch:'搜索当前 Hexo 文档。切换 Hugo 可搜索 Hugo 指南。'};
+const platformEN={platformChoice:'Choose your blog generator',platformDescriptions:{hexo:'Node.js + Hexo, the original Pine theme for technical blogs.',hugo:'Native Hugo Go templates, no Node.js required; independently maintained.'},initialSearch:'Search Hexo documentation. Switch to Hugo to search its guides.'};
+Object.assign(cn,platformCN,{footer:'Pine · Hexo 主题',heroDesc:'Pine 支持 Hexo 和 Hugo 两个独立版本。当前为 Hexo 版文档；可随时切换平台，找到正确的安装与配置指南。',heroName:'主题官方文档 · Hexo'});
+Object.assign(en,platformEN,{footer:'Pine · Hexo theme',heroDesc:'Pine has two independent editions for Hexo and Hugo. You are viewing the Hexo documentation; switch generators to find the right installation and configuration guides.',heroName:'Official Documentation · Hexo'});
+Object.assign(tw,conv(platformCN),conv({footer:cn.footer,heroDesc:cn.heroDesc,heroName:cn.heroName}));
+const hugoCN={fullName:'Pine Hugo 主题官方文档',heroName:'主题官方文档 · Hugo',heroDesc:'Pine 的 Hugo 原生版本，延续专注知识积累的松林主题。使用 Go 模板与 Goldmark，无需 Node.js 或 npm。',homeDesc:'Pine Hugo 主题官方文档：安装、配置、文章、部署和升级。',footer:'Pine · Hugo 主题',initialSearch:'搜索当前 Hugo 文档。切换 Hexo 可搜索 Hexo 指南。',quickDesc:'使用 Hugo 原生构建，安装主题后维护自己的 hugo.yaml 与 Markdown。',groups:[
+ ['开始使用',[['getting-started','快速开始','安装 Hugo 和 Pine，运行示例站。'],['configuration','个性化配置','使用站点 hugo.yaml 的 params 配置。']]],
+ ['功能指南',[['writing','文章写作','Markdown、分类标签、置顶、公式、代码块。'],['features','主题功能','本地搜索、明暗模式、目录、多语言。'],['community','评论与留言','配置 Giscus，管理公开讨论与留言板。']]],
+ ['发布维护',[['deployment','部署上线','使用 Hugo 生成静态成品，部署至静态托管。'],['upgrade','升级主题','独立版本管理和安全升级。'],['faq','常见问题','排查 Hugo 配置与构建问题。'],['reference','配置索引','Hugo 原生配置与 Pine 参数。']]]
+]};
+const hugoEN={fullName:'Pine for Hugo Official Documentation',heroName:'Official Documentation · Hugo',heroDesc:'The native Hugo edition of Pine. Familiar forest styling, Go templates and Goldmark, with no Node.js or npm required.',homeDesc:'Pine Hugo theme documentation: installation, configuration, writing, deployment and upgrades.',footer:'Pine · Hugo theme',initialSearch:'Search Hugo documentation. Switch to Hexo to search its guides.',quickDesc:'Build natively with Hugo and maintain your own hugo.yaml and Markdown content.',groups:[
+ ['Getting started',[['getting-started','Quick start','Install Hugo and Pine, and preview the example site.'],['configuration','Configuration','Customize the site using params in hugo.yaml.']]],
+ ['Features',[['writing','Writing','Markdown, categories, tags, pins, formulas and code.'],['features','Theme features','Local search, appearance, navigation and languages.'],['community','Comments & guestbook','Configure Giscus and manage public discussions.']]],
+ ['Publishing & maintenance',[['deployment','Deployment','Build and publish Hugo static output.'],['upgrade','Upgrading','Independent release lifecycle and safe upgrades.'],['faq','FAQ','Troubleshoot Hugo configuration and builds.'],['reference','Configuration reference','Native Hugo settings and Pine parameters.']]]
+]};
+export function hugoUI(lang){
+ const extra=lang.id==='en'?hugoEN:lang.id==='zh-TW'?conv(hugoCN):hugoCN;
+ return {...lang.ui,...extra,cards:extra.groups.flatMap(([,items])=>items).filter(([slug])=>['getting-started','configuration','writing','features','community','deployment'].includes(slug)),quickCode:'git clone https://github.com/dreamay/hugo-theme-pine.git\ncd hugo-theme-pine/exampleSite\nhugo server --themesDir ../..'};
+}

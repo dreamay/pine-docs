@@ -1,0 +1,11 @@
+## 獨立版本
+Hugo Pine 1.0.0 是獨立主題首版，Hexo Pine 1.3.x 與它互不影響。檢視 [Hugo 版本釋出](https://github.com/dreamay/hugo-theme-pine/releases)。
+## 升級步驟
+備份網站配置及 Markdown，閱讀目標版本說明。若以 Git 子模組安裝，在主題目錄拉取並切換到明確釋出的版本，然後提交站點的子模組指標。例如在目標版本釋出後執行：
+```bash
+git -C themes/hugo-theme-pine fetch --tags
+git -C themes/hugo-theme-pine checkout v1.0.0
+hugo server
+hugo --minify
+```
+不要將舊 Hexo 的 `_config.pine.yml` 直接作為 Hugo 配置使用。將需要的引數合併到站點根 `hugo.yaml` 的 `params`，保留自己的文章、站點地址及評論設定。驗證後部署 public；回退時切換到此前主題版本並重建。

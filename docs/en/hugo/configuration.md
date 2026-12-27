@@ -1,0 +1,39 @@
+## Configuration
+All custom settings live in the site's `params:` map; see the theme's `hugo.yaml` for the complete default parameters.
+
+```yaml
+params:
+  profile:
+    enable: true
+    name: Your Name
+    bio: Notes on technology and life
+    tagline: Technology and life
+    hero_title: Write, organize and share.
+    contacts:
+      - name: GitHub
+        url: https://github.com/yourname
+  footer_brand: Your Name
+  color_mode: true
+  back_to_top: true
+  search_full_text: true
+  article_tags: true
+  tag_nav: true
+  tag_pages: true
+  tag_exclude: []
+  featured_categories: [Development]
+  pinned_limit: 6
+  recent_limit: 6
+  projects:
+    - name: My project
+      description: An open-source project
+      url: https://example.org/
+      tags: [Hugo, Go]
+  friends: []
+  resources:
+    - name: Hugo
+      url: https://gohugo.io/
+```
+
+Select `defaultContentLanguage: zh-cn`, `zh-tw` or `en` (and matching locale). Interface strings are localized; article content and custom values remain as written. Light is the initial appearance, with local browser preference saved per origin. Set `color_mode: false` to force light and `back_to_top: false` to hide the back-to-top button.
+
+The text search index is generated from rendered public posts and fetched only when searching. Queries run locally in the browser. `search_full_text: false` limits search to titles; `search: false`, `noindex: true`, `hidden: true` and drafts are excluded from full-text indexing. Directory titles of intentionally published posts may still be visible. Tag controls affect theme UI; Hugo taxonomies and sitemap settings remain native Hugo configuration.

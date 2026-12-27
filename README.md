@@ -1,6 +1,6 @@
 # Pine 官方文档
 
-用于 Pine Hexo 主题的独立静态文档站。简体正文在 `docs/`，繁体在 `docs/zh-TW/`，英文在 `docs/en/`；界面语言在 `scripts/locales.mjs` 中维护，页面路由和导航集中在 `scripts/build.mjs`，视觉与交互位于 `assets/`。仅包含公共主题文档，不包含演示博客原稿或私人维护说明。
+用于 Pine Hexo 与 Hugo 两个独立主题的静态文档站。简体正文在 `docs/`，繁体在 `docs/zh-TW/`，英文在 `docs/en/`；Hugo 正文按语言置于对应目录的 `hugo/` 下，保留既有 Hexo URL；界面语言在 `scripts/locales.mjs` 中维护，页面路由和导航集中在 `scripts/build.mjs`，视觉与交互位于 `assets/`。仅包含公共主题文档，不包含演示博客原稿或私人维护说明。
 
 ## 开发与构建
 
@@ -22,6 +22,6 @@ GitHub Actions 自动根据 Pages 配置识别子路径，使用官方 Pages art
 
 官网：https://pine-docs.mxsong.com/ 。简体中文为默认语言，英文及繁体为独立静态路由。
 
-如需指定文档版本，修改 `scripts/build.mjs` 内的版本号，并同步更新相应 Markdown 文档。
+如需指定文档版本，修改 `scripts/build.mjs` 内对应平台的版本号，并同步更新相应 Markdown 文档。
 
 著作权归 MXSONG；主题源码采用 MIT 许可证：[Pine](https://github.com/dreamay/hexo-theme-pine)。
