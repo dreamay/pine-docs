@@ -17,6 +17,16 @@ for(const lang of editions){
   assert.match(html,/<dialog class="search-dialog"/);
   assert.match(html,/<details class="language-menu"/);
   assert.match(html,/<nav class="platform-switch"/);
+  const switches=[...html.matchAll(/<nav class="platform-switch"[^>]*>(.*?)<\/nav>/g)];
+  assert.equal(switches.length,2);
+  const localePrefix=lang.prefix.replace(/hugo\/$/,'');
+  for(const [,nav] of switches){
+    for(const target of ['hexo','hugo']){
+      const targetPath=base+localePrefix+(target==='hugo'?'hugo/':'')+(slug?slug+'/':'');
+      assert.ok(nav.includes('href="'+targetPath+'"'),'platform switch should preserve section: '+targetPath);
+    }
+  }
+
   assert.match(html,/<button class="theme-toggle"/);
   assert.ok(html.includes('data-search-index="'+base+lang.prefix+'search-index.json"'));
   assert.ok(!html.includes('undefined'));
