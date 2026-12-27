@@ -6,7 +6,7 @@
 
 ```bash
 git -C themes/pine fetch --tags
-git -C themes/pine checkout v1.3.2
+git -C themes/pine checkout v1.3.3
 npm ci --prefix themes/pine
 npm ci
 npx hexo clean
@@ -28,6 +28,7 @@ npx hexo server
 
 | 版本 | 主要內容 |
 | --- | --- |
+| 1.3.3 | 頂部明暗切換按鈕移至 Pine 標牌之後的最右側，窄螢幕導覽可橫向捲動；互動及設定不變 |
 | 1.3.2 | 本地全文搜尋、關於頁留言板及明暗切換 |
 | 1.3.1 | 回到頂部功能，鍵盤和減少動態效果支援 |
 | 1.3.0 | 簡體中文、繁體中文、英文介面 |
@@ -35,7 +36,7 @@ npx hexo server
 | 1.1.x | 模板、樣式、前端指令碼與 Markdown 支援改進 |
 | 1.0.0 | 獨立 Pine 主題正式釋出 |
 
-**當前版本：1.3.2。** 更多內容請檢視正式發行說明。
+**當前版本：[1.3.3](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.3)。** 更多內容請檢視正式發行說明。
 
 ## 開源與貢獻
 
