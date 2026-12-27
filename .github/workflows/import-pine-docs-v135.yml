@@ -1,0 +1,45 @@
+name: Import verified Pine docs v1.3.5 (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import-docs:
+    if: github.repository == 'dreamay/pine-docs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate approved archive and exact file hashes
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib, zipfile, stat
+          archive = pathlib.Path('pine-docs-v135.zip')
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          assert sha(archive.read_bytes()) == '7a1eee0dde859edec21a6e8f4286cc514da2c67cfa59582b5a580a1abaa2cff9'
+          manifest = json.loads("{\"docs/configuration.md\":{\"previous\":\"e2c1ef1bf70561fefde672196a63b31daaa70ca87de8db18be9bc69a3c1b477d\",\"next\":\"dd26cd67f61a2505fd4a3bfe672c0ff0c151d2c1581fa31b9dd937669b73e8d9\"},\"docs/en/configuration.md\":{\"previous\":\"96c5c5cba3990317a8017d6876ec7a5f1ed00507f24302684d78e9e137716638\",\"next\":\"4526fb3ba6acc51a02678cd2b83c943d127d6edee8bde4997a91d0ffde342396\"},\"docs/en/getting-started.md\":{\"previous\":\"21a06c56540a8d2bf43ee6c13465887c6f476f693c45abf98ed3c2a0b643f95c\",\"next\":\"53501ea0852634eba0599f3e5765fd9553e5b3b82c7ff9c6f4702c712681a059\"},\"docs/en/hugo/configuration.md\":{\"previous\":\"527ad87b761b03fc5f4b99d0d0da5afa05d2c0d0af704386035cf06a3c3a60f9\",\"next\":\"fcd9937db8030dd11c9b7498589a6c52e077b7820c7b09de851eeac37b0f2aaf\"},\"docs/en/hugo/getting-started.md\":{\"previous\":\"48085778745e34be4d00ea7bdf4205470f1144f0181c5dda39fee41da88893f4\",\"next\":\"90ecb5a1910161bcf5dead38b3503da76be8a2cf19397c5a61f442d685b9ab16\"},\"docs/en/hugo/reference.md\":{\"previous\":\"aa4dd06bf5f5083ff4076b11095124f7ebdceced79dba2fdaebd5a67ce58e2a6\",\"next\":\"b5d837632dce22fdbe889a2423e4d1f919ff038e289689b33220fec8c541e02e\"},\"docs/en/hugo/upgrade.md\":{\"previous\":\"8aeada264e9e298bd1801b92a591806e6176a7ca1a5299ed446def62006e8ec6\",\"next\":\"20e48e980efa5d3bd89a2ecdd17073554ae62192a8136811010cf733170e4371\"},\"docs/en/reference.md\":{\"previous\":\"84627f102ab02648978f91a9c9880f826656d323d29565a99e04afdd37744699\",\"next\":\"9d1ace61452eac350281c445311b38a0c04dde7f247a432ede45949cdfa8d690\"},\"docs/en/upgrade.md\":{\"previous\":\"1ebf0de580f35f7cde538fb60dbf7892febf0819f3da1512db8bc23381f3e58c\",\"next\":\"5ed9e7258a317aba003153be8cb8dd5bd2cbefc4d1383f27aeec882672df9ee0\"},\"docs/getting-started.md\":{\"previous\":\"c519666b910c0762618d913338bad797f66aafaaf489cb2e30a1eb5943fe3e85\",\"next\":\"b9568ce42a76ec20be389a78b83ffaa9b141d378d88c03c0ee6783436a5f4215\"},\"docs/hugo/configuration.md\":{\"previous\":\"472ce980eda67ef24bb3f770b0862e292b9bf4a3518766eba74dc2d7a5eecc41\",\"next\":\"9a3f21bf28fb3addfc0d9ce0c6ee06ceed1b4bde936c4e2b7203ddb1ce4137f7\"},\"docs/hugo/getting-started.md\":{\"previous\":\"3b04449356ceb8c6060ad203372df857b26109622d613692bd1155b969c48368\",\"next\":\"0b360367d12bae59b4908537d925013ef25a26a6cd305fa27b248e33fd9a8281\"},\"docs/hugo/reference.md\":{\"previous\":\"058cfe8db41419cc211393b852a41d3a6d175a5aa1ed3b76327f3a86016b7c0d\",\"next\":\"ed4fe83c8701f16c8d09ec3aa9382ddd183a9255c78f75cfdefa03e93efbd883\"},\"docs/hugo/upgrade.md\":{\"previous\":\"591512eab13e1fc219d80c5e6fff49ec089d9d927f6e5798c95c1e072b6ac8c5\",\"next\":\"8c77124ee09c11066096a8d64a6707dd0f20ab3a201a2d4364eb6b3d70dff1db\"},\"docs/reference.md\":{\"previous\":\"e988451eb8af228344c26dc9815c6a168bdf94df5f4969f87959f4c1fbf68870\",\"next\":\"b7a185734195e0e4c489d2012b381964ee43c9942d79058c33acaa564cfdd186\"},\"docs/upgrade.md\":{\"previous\":\"63e945a4c34f2887bc7d6d642975b25aa443d7e73eb2fbc625a1a84f1a8f8b2b\",\"next\":\"a213ab5f5f4ff7f47311aa8e693cd763ba7b6a909fdbff3e39ae382e4f685788\"},\"docs/zh-TW/configuration.md\":{\"previous\":\"15ab8bfa16f5a92a81650068503c190111e6feff96fa24a4cd85b72a79e8e144\",\"next\":\"04cb34eb360d656a1092e5c71ee09639b4c89bda2eacd1dd2a374f88c095927f\"},\"docs/zh-TW/getting-started.md\":{\"previous\":\"476d7cacffdd958862496b2f0df98f6cadebd1301d4c31a570bc5c2e878ba6d2\",\"next\":\"f3251e5af1b13a5eec32d2e13c60f6ed726e2a55aec5ca682e68f7d22cde9b31\"},\"docs/zh-TW/hugo/configuration.md\":{\"previous\":\"f3b0089ccde247fccaeb5fb36a565571feec9184ca844c97dce04fa6eed46c39\",\"next\":\"2c1b3b7ad8983f71cbf0eadca22aeaa19308a5a4a293d83217c381adb6d1e477\"},\"docs/zh-TW/hugo/getting-started.md\":{\"previous\":\"bd8ed189efc7d9bd4e37db2fba2d615acd1fd8cda421030863582d61c7faa56f\",\"next\":\"00fab4a52796ed713896a7d03e9c15a6747a86a92d6810a201dcbf50b3ac5a30\"},\"docs/zh-TW/hugo/reference.md\":{\"previous\":\"37ba4713a3e4be4bed42127febba77df1aabd5cc0ebd19e2bdc783f3562c3c08\",\"next\":\"0152861cf0db073bfaa8704d5e171e4f1a0772afde72063ba56c1808ecc7e0b1\"},\"docs/zh-TW/hugo/upgrade.md\":{\"previous\":\"344cc102691c6ac0c65bb732fc89188d7f76b2f108a237392d1014ae0b4daeed\",\"next\":\"323f75d6a56ae28cfa4790992d29c4c0a99e8e771ab9ee0448315f56c77b40da\"},\"docs/zh-TW/reference.md\":{\"previous\":\"6218237fe57ce12d8c7f2f43a8d5130206a97de111fbc365189109f98f817171\",\"next\":\"02ed5f4be049b72c38aa163d9f619c9f79fcb9fc41acbf3d4748e126fafdd3ad\"},\"docs/zh-TW/upgrade.md\":{\"previous\":\"be803c44ae70cde3da3ae0d1d8bddbf611058c14ebb6948dbfac958c34ae6927\",\"next\":\"9aced24637e756319ae26719809054d197b1db420ea244cfd9c73bfbd2d03941\"},\"scripts/build.mjs\":{\"previous\":\"3f1f567d5bd6f85e0985ed262061213591f3e154e91777c6f95850784aa6e8a4\",\"next\":\"be0bec873b2d0461283c4d797c82720b8a54eb66603c2b6913453f163ccd3570\"}}")
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist()) == 25 == len(manifest)
+              assert set(z.namelist()) == set(manifest)
+              for entry in z.infolist():
+                  path = pathlib.Path(entry.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and not entry.is_dir()
+                  assert not stat.S_ISLNK(entry.external_attr >> 16)
+                  assert path.is_file() and not path.is_symlink() and not any(parent.is_symlink() for parent in path.parents)
+                  assert sha(path.read_bytes()) == manifest[entry.filename]['previous']
+                  assert sha(z.read(entry)) == manifest[entry.filename]['next']
+              for entry in z.infolist():
+                  pathlib.Path(entry.filename).write_bytes(z.read(entry))
+          pathlib.Path('/tmp/pine-docs-v135-paths.txt').write_text('\n'.join(sorted(manifest))+'\n')
+          PYTHON
+      - name: Commit only verified paths and remove archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do git add -- "$file"; done < /tmp/pine-docs-v135-paths.txt
+          git rm -- pine-docs-v135.zip
+          git diff --cached --stat
+          git commit -m 'docs: synchronize Pine Hexo and Hugo v1.3.5'
+          git push origin HEAD:main
