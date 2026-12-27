@@ -13,6 +13,8 @@
 |---|---|
 | profile | 個人資訊、logo、頭像、hero、聯絡方式；預設關閉 |
 | footer_brand | 自定義頁尾 |
+| footer_copyright | 空（選用） — 頁尾版權文字 |
+| footer_copyright_url | 空（選用） — 頁尾版權連結 |
 | main_sections | [blog, posts] |
 | blog_path | blog |
 | group_order / article_order | 目錄分組與文章順序 |

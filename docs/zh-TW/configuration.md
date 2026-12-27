@@ -108,3 +108,12 @@ resources:
 ## 完整配置對照
 
 點選 [配置索引](../reference/) 可查全部預設欄位、型別和使用說明。
+
+## 選用頁尾版權
+
+在站點設定中設定 `footer_copyright` 為自己的版權宣告，並可選擇設定 `footer_copyright_url`。預設兩項留空，不強制顯示主題作者歸屬。僅設定文字時顯示為純文字；同時設定網址時可點擊。
+
+```yaml
+footer_copyright: "© 2026 Your Name"
+footer_copyright_url: "https://example.org/"
+```

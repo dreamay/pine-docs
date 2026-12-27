@@ -18,6 +18,8 @@ These fields come from Pine's public defaults. Set overrides in the site root `_
 | `profile.hero_title` | empty | Hero title |
 | `profile.intro` | empty | Hero and default About introduction |
 | `footer_brand` | empty | Footer branding |
+| `footer_copyright` | empty (optional) | Footer copyright text |
+| `footer_copyright_url` | empty (optional) | Footer copyright URL |
 
 ## Posts and navigation
 

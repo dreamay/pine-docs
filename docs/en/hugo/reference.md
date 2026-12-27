@@ -13,6 +13,8 @@
 |---|---|
 | profile | Author, logo, avatar, hero and contacts; off by default |
 | footer_brand | Custom footer |
+| footer_copyright | empty (optional) — Footer copyright text |
+| footer_copyright_url | empty (optional) — Footer copyright URL |
 | main_sections | [blog, posts] |
 | blog_path | blog |
 | group_order / article_order | Directory group and article order |

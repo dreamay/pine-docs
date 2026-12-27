@@ -37,3 +37,13 @@ params:
 Select `defaultContentLanguage: zh-cn`, `zh-tw` or `en` (and matching locale). Interface strings are localized; article content and custom values remain as written. Light is the initial appearance, with local browser preference saved per origin. Set `color_mode: false` to force light and `back_to_top: false` to hide the back-to-top button.
 
 The text search index is generated from rendered public posts and fetched only when searching. Queries run locally in the browser. `search_full_text: false` limits search to titles; `search: false`, `noindex: true`, `hidden: true` and drafts are excluded from full-text indexing. Directory titles of intentionally published posts may still be visible. Tag controls affect theme UI; Hugo taxonomies and sitemap settings remain native Hugo configuration.
+
+## Optional footer copyright
+
+Set `footer_copyright` to your own copyright notice and optionally set `footer_copyright_url`. Both default to empty, with no mandatory theme author attribution. Text alone renders as plain text; setting a URL makes it clickable.
+
+```yaml
+params:
+  footer_copyright: "© 2026 Your Name"
+  footer_copyright_url: "https://example.org/"
+```

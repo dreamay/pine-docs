@@ -18,6 +18,8 @@
 | `profile.hero_title` | 空 | 主視覺標題 |
 | `profile.intro` | 空 | 主視覺及預設關於頁簡介 |
 | `footer_brand` | 空 | 頁尾品牌文字 |
+| `footer_copyright` | 空（選用） | 頁尾版權文字 |
+| `footer_copyright_url` | 空（選用） | 頁尾版權連結 |
 
 ## 文章與導航
 

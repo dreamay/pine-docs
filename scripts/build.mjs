@@ -11,7 +11,7 @@ if (!/^[A-Za-z0-9/_-]*$/.test(basePath)) throw new Error('DOCS_BASE_PATH must be
 const base = basePath ? '/'+basePath+'/' : '/';
 const origin = String(process.env.DOCS_ORIGIN || 'https://pine-docs.mxsong.com').replace(/\/+$/,'');
 if (!/^https?:\/\/[^\s<>"']+$/.test(origin)) throw new Error('Invalid DOCS_ORIGIN');
-const platforms={hexo:{name:'Hexo',version:'1.3.4',links},hugo:{name:'Hugo',version:'1.3.4',links:hugoLinks}};
+const platforms={hexo:{name:'Hexo',version:'1.3.5',links},hugo:{name:'Hugo',version:'1.3.5',links:hugoLinks}};
 const platform=lang=>platforms[lang.platform||'hexo'];
 const localized=lang=>lang.platform==='hugo'?hugoUI(lang):lang.ui;
 const alternateLangs=lang=>languages.map(item=>lang.platform==='hugo'?{...item,prefix:item.prefix+'hugo/',platform:'hugo'}:item);

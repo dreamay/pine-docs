@@ -18,6 +18,8 @@
 | `profile.hero_title` | 空 | 主视觉标题 |
 | `profile.intro` | 空 | 主视觉及默认关于页简介 |
 | `footer_brand` | 空 | 页脚品牌文字 |
+| `footer_copyright` | 空（可选） | 页脚版权文字 |
+| `footer_copyright_url` | 空（可选） | 页脚版权链接 |
 
 ## 文章与导航
 

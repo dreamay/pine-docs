@@ -53,3 +53,13 @@ params:
 `color_mode: false` 固定浅色；`back_to_top: false` 关闭回到顶部；`search_full_text: false` 仅搜索标题，不生成全文索引。全文索引按需加载、同源访问且仅包含公开文章的标题、分类、链接与渲染文本；`search: false`、`noindex: true`、`hidden: true` 的文章及草稿不进入全文索引（文章目录标题在实际公开页面仍可能显示）。不要把隐藏 HTML 当作私密内容。
 
 `tag_nav: false` 隐藏顶部标签菜单，`tag_pages: false` 关闭主题标签浏览入口，`article_tags: false` 隐藏文章标签。Hugo 自身的 taxonomy 路由需要通过 Hugo taxonomies/disableKinds 配置控制；`tag_exclude` 仅影响主题显示，不更改文章 metadata。Sitemap 由 Hugo 生成；不希望某页进入 sitemap 时使用 Hugo front matter `sitemap: {disable: true}`，同时可设 `noindex: true`。
+
+## 可选页脚版权
+
+在站点配置中设置 `footer_copyright` 为你自己的版权声明，并可选设置 `footer_copyright_url`。默认两项为空，不强制显示主题作者归属。仅设置文字时显示为普通文本；同时设置网址时可点击。
+
+```yaml
+params:
+  footer_copyright: "© 2026 Your Name"
+  footer_copyright_url: "https://example.org/"
+```

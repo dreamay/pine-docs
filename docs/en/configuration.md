@@ -108,3 +108,12 @@ Projects follow the configured order. Friend links may have icons, and technical
 ## All configuration fields
 
 See the [configuration reference](../reference/) for defaults, types and purposes.
+
+## Optional footer copyright
+
+Set `footer_copyright` to your own copyright notice and optionally set `footer_copyright_url`. Both default to empty, with no mandatory theme author attribution. Text alone renders as plain text; setting a URL makes it clickable.
+
+```yaml
+footer_copyright: "© 2026 Your Name"
+footer_copyright_url: "https://example.org/"
+```

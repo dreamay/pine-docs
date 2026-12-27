@@ -108,3 +108,12 @@ resources:
 ## 完整配置对照
 
 点击 [配置索引](../reference/) 可查全部默认字段、类型和使用说明。
+
+## 可选页脚版权
+
+在站点配置中设置 `footer_copyright` 为你自己的版权声明，并可选设置 `footer_copyright_url`。默认两项为空，不强制显示主题作者归属。仅设置文字时显示为普通文本；同时设置网址时可点击。
+
+```yaml
+footer_copyright: "© 2026 Your Name"
+footer_copyright_url: "https://example.org/"
+```

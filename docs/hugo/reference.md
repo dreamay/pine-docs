@@ -13,6 +13,8 @@
 |---|---|
 | profile | 个人信息、logo、头像、hero、联系方式；默认关闭 |
 | footer_brand | 自定义页脚 |
+| footer_copyright | 空（可选） — 页脚版权文字 |
+| footer_copyright_url | 空（可选） — 页脚版权链接 |
 | main_sections | [blog, posts] |
 | blog_path | blog |
 | group_order / article_order | 目录分组与文章顺序 |
