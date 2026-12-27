@@ -24,4 +24,4 @@ GitHub Actions 自动根据 Pages 配置识别子路径，使用官方 Pages art
 
 如需指定文档版本，修改 `scripts/build.mjs` 内对应平台的版本号，并同步更新相应 Markdown 文档。
 
-著作权归 MXSONG；主题源码采用 MIT 许可证：[Pine](https://github.com/dreamay/hexo-theme-pine)。
+著作权归 [MXSONG](https://mxsong.com/)；主题源码采用 MIT 许可证：[Pine](https://github.com/dreamay/hexo-theme-pine)。
