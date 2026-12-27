@@ -11,7 +11,7 @@ if (!/^[A-Za-z0-9/_-]*$/.test(basePath)) throw new Error('DOCS_BASE_PATH must be
 const base = basePath ? '/'+basePath+'/' : '/';
 const origin = String(process.env.DOCS_ORIGIN || 'https://pine-docs.mxsong.com').replace(/\/+$/,'');
 if (!/^https?:\/\/[^\s<>"']+$/.test(origin)) throw new Error('Invalid DOCS_ORIGIN');
-const version = '1.3.2';
+const version = '1.3.3';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=html=>html.replace(/<[^>]*>/g,' ').replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi,(all,dec,hex,name)=>{
  const n=dec?parseInt(dec,10):hex?parseInt(hex,16):0;
