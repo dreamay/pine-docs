@@ -1,10 +1,10 @@
 ## Independent versions
-Pine for Hugo 1.0.0 starts its independent lifecycle. It does not change Pine for Hexo 1.3.x or existing Hexo sites. See [Hugo releases](https://github.com/dreamay/hugo-theme-pine/releases).
+Pine for Hugo launches at 1.3.4 to align with Pine for Hexo and is maintained independently. It does not change Pine for Hexo 1.3.x or existing Hexo sites. See [Hugo releases](https://github.com/dreamay/hugo-theme-pine/releases).
 ## Upgrade safely
 Back up the site's Markdown and configuration. Review the release notes. For a submodule installation, fetch tags and check out the target version, then commit the submodule pointer in the site repository. For example once the target release exists:
 ```bash
 git -C themes/hugo-theme-pine fetch --tags
-git -C themes/hugo-theme-pine checkout v1.0.0
+git -C themes/hugo-theme-pine checkout v1.3.4
 hugo server
 hugo --minify
 ```
