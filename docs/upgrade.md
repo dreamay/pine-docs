@@ -6,7 +6,7 @@
 
 ```bash
 git -C themes/pine fetch --tags
-git -C themes/pine checkout v1.3.3
+git -C themes/pine checkout v1.3.4
 npm ci --prefix themes/pine
 npm ci
 npx hexo clean
@@ -28,6 +28,7 @@ npx hexo server
 
 | 版本 | 主要内容 |
 | --- | --- |
+| 1.3.4 | 顶部 Pine 标牌与页脚 Theme Pine 链接到主题仓库，Powered by Hexo 链接到 Hexo 官网；不改变页面布局 |
 | 1.3.3 | 顶部明暗切换按钮移至 Pine 标牌之后的最右侧，窄屏导航可横向滚动；交互及配置不变 |
 | 1.3.2 | 本地全文搜索、关于页留言板及明暗切换 |
 | 1.3.1 | 回到顶部功能，键盘和减少动态效果支持 |
@@ -36,7 +37,7 @@ npx hexo server
 | 1.1.x | 模板、样式、前端脚本与 Markdown 支持改进 |
 | 1.0.0 | 独立 Pine 主题正式发布 |
 
-**当前版本：[1.3.3](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.3)。** 更多内容请查看正式发行说明。
+**当前版本：[1.3.4](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.4)。** 更多内容请查看正式发行说明。
 
 ## 开源与贡献
 
