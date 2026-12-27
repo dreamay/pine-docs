@@ -1,0 +1,46 @@
+name: Apply verified Pine alignment (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apply:
+    if: github.repository == 'dreamay/pine-docs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact archive and old files
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib, zipfile, stat
+          archive = pathlib.Path('pine-alignment-update.zip')
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          assert sha(archive.read_bytes()) == '74acc1e5fa221e066a4489050eb811759e6ef91280107d2273bc72dc72eb57f3'
+          manifest = json.loads("{\"docs/en/hugo/deployment.md\":{\"previous\":\"5a69015786ea5e90ff29137c581c75422dbbd31ccb795e6bb0fbd9ff47a6f1bd\",\"next\":\"76287f3a23183e59d1a4f3f4dca47c88bfb536921b136478657be05eb17d2bf3\"},\"docs/en/hugo/getting-started.md\":{\"previous\":\"463e1967afecede47da6e1b85b47bfaf6dda098c7c1776d921bdd7a1129b5602\",\"next\":\"48085778745e34be4d00ea7bdf4205470f1144f0181c5dda39fee41da88893f4\"},\"docs/en/hugo/upgrade.md\":{\"previous\":\"68fd5041d9000b1b5ab2434733d3430b4abf4f7151ecce601818baff6fe0b7e2\",\"next\":\"8aeada264e9e298bd1801b92a591806e6176a7ca1a5299ed446def62006e8ec6\"},\"docs/hugo/getting-started.md\":{\"previous\":\"499ea43ee26599c85517ecc536bb7316350aaa8ef65ccbf73d40ef97d1ac3af5\",\"next\":\"3b04449356ceb8c6060ad203372df857b26109622d613692bd1155b969c48368\"},\"docs/hugo/upgrade.md\":{\"previous\":\"34fe9f0ff176946957e3d8a75e08b77d43f6db4c4c547f6e7dae435b8f75ab8f\",\"next\":\"591512eab13e1fc219d80c5e6fff49ec089d9d927f6e5798c95c1e072b6ac8c5\"},\"docs/zh-TW/hugo/getting-started.md\":{\"previous\":\"01e067f1451f3b3e27098cd3378adb8b5227ff009264e01b6161d630732391ff\",\"next\":\"bd8ed189efc7d9bd4e37db2fba2d615acd1fd8cda421030863582d61c7faa56f\"},\"docs/zh-TW/hugo/upgrade.md\":{\"previous\":\"570a14cc9535e90df5fc5331ae48422be93ebc54d434aee84110c151b7df4a0f\",\"next\":\"344cc102691c6ac0c65bb732fc89188d7f76b2f108a237392d1014ae0b4daeed\"},\"scripts/build.mjs\":{\"previous\":\"4b4fc05960a5318aaa858fe9b348eb7f56b54efeb4da6d9c471cd765250e63b1\",\"next\":\"3f1f567d5bd6f85e0985ed262061213591f3e154e91777c6f95850784aa6e8a4\"}}")
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist()) == len(manifest)
+              assert set(z.namelist()) == set(manifest)
+              for entry in z.infolist():
+                  path = pathlib.Path(entry.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and not entry.is_dir()
+                  assert not stat.S_ISLNK(entry.external_attr >> 16)
+                  assert not path.is_symlink() and not any(parent.is_symlink() for parent in path.parents)
+                  expected = manifest[entry.filename]
+                  assert path.is_file() and sha(path.read_bytes()) == expected['previous']
+                  assert sha(z.read(entry)) == expected['next']
+              for entry in z.infolist():
+                  pathlib.Path(entry.filename).write_bytes(z.read(entry))
+          pathlib.Path('pine-alignment-paths.txt').write_text('\n'.join(sorted(manifest))+'\n')
+          PYTHON
+      - name: Commit only matched paths
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do git add -- "$file"; done < pine-alignment-paths.txt
+          git rm -- pine-alignment-update.zip
+          git diff --cached --stat
+          git commit -m 'docs: align Hugo version with Pine 1.3.4'
+          git push origin HEAD:main
