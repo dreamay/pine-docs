@@ -1,0 +1,48 @@
+name: Import checked Pine docs update (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import-docs:
+    if: github.repository == 'dreamay/pine-docs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact archive and replace only approved files
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib, zipfile, stat
+          archive = pathlib.Path('pine-docs-update.zip')
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          assert sha(archive.read_bytes()) == '095c976c894a0952c2acee8b2fc951232eb19f8884c12373d4515029691d7761'
+          manifest = json.loads("{\"README.md\":{\"previous\":\"84f4a7b9d4cb62e0952b24c9c7ddc7d42d697ce546b579b5758731d689df7e24\",\"next\":\"ab961f50fd1edbc81f7dd1c75878e5666f0dd0ba976d2a9978dc0f616d955a34\"},\"assets/pine-forest-hugo.svg\":{\"previous\":null,\"next\":\"a33d0610974aae8837955378c9e48fe0fb2e3d183bb8a797b870c5083e3d1375\"},\"assets/style.css\":{\"previous\":\"273c30e12da282a2f9aff88b30e4cc81eadb81b4c53835de374a17edf66a10a6\",\"next\":\"b6631e1aee6d104e8343bc2c78f8347676f3eda927b7d17c6d3c950f0b09035d\"},\"docs/en/hugo/community.md\":{\"previous\":null,\"next\":\"ef28621b6b891aa369d31123fb782902a8270ccf7b483c8c90b6ce5251ce1c5b\"},\"docs/en/hugo/configuration.md\":{\"previous\":null,\"next\":\"527ad87b761b03fc5f4b99d0d0da5afa05d2c0d0af704386035cf06a3c3a60f9\"},\"docs/en/hugo/deployment.md\":{\"previous\":null,\"next\":\"5a69015786ea5e90ff29137c581c75422dbbd31ccb795e6bb0fbd9ff47a6f1bd\"},\"docs/en/hugo/faq.md\":{\"previous\":null,\"next\":\"51d7d1f650e6af8832701ef498dc4688e696f114fc43f38b16545ed936205ea7\"},\"docs/en/hugo/features.md\":{\"previous\":null,\"next\":\"4ece226748517696d9304f8caef6a91cb901bce9b95b9614f2beaa7acf0b5367\"},\"docs/en/hugo/getting-started.md\":{\"previous\":null,\"next\":\"463e1967afecede47da6e1b85b47bfaf6dda098c7c1776d921bdd7a1129b5602\"},\"docs/en/hugo/reference.md\":{\"previous\":null,\"next\":\"aa4dd06bf5f5083ff4076b11095124f7ebdceced79dba2fdaebd5a67ce58e2a6\"},\"docs/en/hugo/upgrade.md\":{\"previous\":null,\"next\":\"68fd5041d9000b1b5ab2434733d3430b4abf4f7151ecce601818baff6fe0b7e2\"},\"docs/en/hugo/writing.md\":{\"previous\":null,\"next\":\"bd41b1014e5501fe37b44f6e7a72dbdd7a0bf596f07518dd2718b5e0c4d5c046\"},\"docs/hugo/community.md\":{\"previous\":null,\"next\":\"4ecfa231b6529242de1b92cfd4101c9c61ab25fccfac58b3711f21954aa2bacc\"},\"docs/hugo/configuration.md\":{\"previous\":null,\"next\":\"472ce980eda67ef24bb3f770b0862e292b9bf4a3518766eba74dc2d7a5eecc41\"},\"docs/hugo/deployment.md\":{\"previous\":null,\"next\":\"73ab39f562ddba385e309f6b8932eb5d343dd1dc5cd46c21648a1b0bf82ee43b\"},\"docs/hugo/faq.md\":{\"previous\":null,\"next\":\"d724b26040882942fc112bf7ec0b3e2f8f07142ba63a4bf7a76bf12b83461f3b\"},\"docs/hugo/features.md\":{\"previous\":null,\"next\":\"9773466330b9153b0f02b2a2e58d8f7f410b009801fd807b60475603d1abdd61\"},\"docs/hugo/getting-started.md\":{\"previous\":null,\"next\":\"499ea43ee26599c85517ecc536bb7316350aaa8ef65ccbf73d40ef97d1ac3af5\"},\"docs/hugo/reference.md\":{\"previous\":null,\"next\":\"058cfe8db41419cc211393b852a41d3a6d175a5aa1ed3b76327f3a86016b7c0d\"},\"docs/hugo/upgrade.md\":{\"previous\":null,\"next\":\"34fe9f0ff176946957e3d8a75e08b77d43f6db4c4c547f6e7dae435b8f75ab8f\"},\"docs/hugo/writing.md\":{\"previous\":null,\"next\":\"5cf0f0673b4d84abac255d21dfe7bc165ba89fcb390a06039f1e53f7ab0fdf0b\"},\"docs/zh-TW/hugo/community.md\":{\"previous\":null,\"next\":\"b4538537a4bb64a70983bb1bf2fb2fc4c1c52f088e58a7381f162a3a26d57b0e\"},\"docs/zh-TW/hugo/configuration.md\":{\"previous\":null,\"next\":\"f3b0089ccde247fccaeb5fb36a565571feec9184ca844c97dce04fa6eed46c39\"},\"docs/zh-TW/hugo/deployment.md\":{\"previous\":null,\"next\":\"29cc126cefb93114d0ec901334763ad0c1a57dfd136fedf2df13a32b2c7425b9\"},\"docs/zh-TW/hugo/faq.md\":{\"previous\":null,\"next\":\"bee2e67d1a415a0cf4a6389ea5b7967ea1673a27c34490c5cf2fb495995f6ff1\"},\"docs/zh-TW/hugo/features.md\":{\"previous\":null,\"next\":\"3845c023e2ac33c53dda24be6dcd7c4865071632a6bbafbb6d9e7fa9ddae3ac8\"},\"docs/zh-TW/hugo/getting-started.md\":{\"previous\":null,\"next\":\"01e067f1451f3b3e27098cd3378adb8b5227ff009264e01b6161d630732391ff\"},\"docs/zh-TW/hugo/reference.md\":{\"previous\":null,\"next\":\"37ba4713a3e4be4bed42127febba77df1aabd5cc0ebd19e2bdc783f3562c3c08\"},\"docs/zh-TW/hugo/upgrade.md\":{\"previous\":null,\"next\":\"570a14cc9535e90df5fc5331ae48422be93ebc54d434aee84110c151b7df4a0f\"},\"docs/zh-TW/hugo/writing.md\":{\"previous\":null,\"next\":\"ca5933af97a43fb9f0628e55a55eaad3bcba9e7995596cc8f2aea2a06f4dfc38\"},\"scripts/build.mjs\":{\"previous\":\"b5d2cb04bd5ff2b1852fcb2d5b1b3d9039af38465d2c8aa02c441ed2e593be00\",\"next\":\"ea6bed2ac639e8a488e18632a5c557772d26e6c3aa73da7c6031f20a2d81541e\"},\"scripts/locales.mjs\":{\"previous\":\"f7bf63ee6a8a93631cff56b58cbf65d4d995ffcd5660f0b366ae17abadae7c19\",\"next\":\"1bf21c3b7dbb703c7257b107b6eb3c051df5e036b9a2993d1e3ccb9810dd88a7\"},\"scripts/test.mjs\":{\"previous\":\"9c7127dbf12803005d3a12582ae763efb385870893806148fb890ba2e8dbebbd\",\"next\":\"c9b05529618d747859dd336206cd12921a96e9433bfb864bfe60bf702621558d\"}}")
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist()) == len(manifest)
+              assert set(z.namelist()) == set(manifest)
+              for entry in z.infolist():
+                  path = pathlib.Path(entry.filename)
+                  assert not path.is_absolute() and '..' not in path.parts and not entry.is_dir()
+                  assert not stat.S_ISLNK(entry.external_attr >> 16)
+                  assert not path.is_symlink() and not any(parent.is_symlink() for parent in path.parents)
+                  expected = manifest[entry.filename]
+                  assert (sha(path.read_bytes()) if path.exists() else None) == expected['previous']
+                  assert sha(z.read(entry)) == expected['next']
+              for entry in z.infolist():
+                  path = pathlib.Path(entry.filename)
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  path.write_bytes(z.read(entry))
+          pathlib.Path('pine-docs-stage-paths.txt').write_text('\n'.join(sorted(manifest))+'\n')
+          PYTHON
+      - name: Commit only verified changed paths
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r file; do git add -- "$file"; done < pine-docs-stage-paths.txt
+          git rm -- pine-docs-update.zip
+          git diff --cached --stat
+          git commit -m 'docs: add Hugo edition and developer website links'
+          git push origin HEAD:main
