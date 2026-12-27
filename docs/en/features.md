@@ -14,7 +14,7 @@ Full-text search is enabled by default. Set this to `false` to keep title-only f
 
 ## Light and dark appearance
 
-Pine 1.3.2 adds an appearance button in the header. The first visit uses light mode; choose dark mode with the toggle. The browser remembers the choice for the current domain and Giscus follows the selected appearance.
+Pine 1.3.2 adds an appearance button in the header. The first visit uses light mode; choose dark mode with the toggle. The browser remembers the choice for the current domain and Giscus follows the selected appearance. From 1.3.3 the appearance toggle is the rightmost header control, following the Pine badge. Its switching and preference behavior are unchanged.
 
 ```yaml
 color_mode: true
