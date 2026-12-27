@@ -1,0 +1,46 @@
+Before upgrading, check [GitHub Releases](https://github.com/dreamay/hexo-theme-pine/releases) and your current version. Back up your source and custom configuration, then preview the upgraded site locally.
+
+## Update the theme with Git
+
+If Pine is installed in `themes/pine/`, fetch tags and switch to a published version:
+
+```bash
+git -C themes/pine fetch --tags
+git -C themes/pine checkout v1.3.2
+npm ci --prefix themes/pine
+npm ci
+npx hexo clean
+npx hexo generate
+npx hexo server
+```
+
+Replace the example version with your intended release. If Pine is installed as a dependency, use your site's dependency manager and commit the updated lockfile.
+
+## Upgrade checklist
+
+1. Compare new theme defaults with your root `_config.pine.yml` and add any needed fields.
+2. Preserve posts, images, categories, dates, site URL and discussion repository settings.
+3. Check all UI languages, section navigation, code blocks, tags, comments and mobile readability.
+4. Verify that existing site links still work before publishing generated files.
+5. If something is broken, switch to a known-good tag and redeploy.
+
+## Version history
+
+| Version | Main features |
+| --- | --- |
+| 1.3.2 | Local full-text search, About page guestbook, light/dark switch |
+| 1.3.1 | Back-to-top control with keyboard and reduced-motion support |
+| 1.3.0 | Simplified Chinese, Traditional Chinese and English interfaces |
+| 1.2.x | Tag index, tag details, navigation and layout refinements |
+| 1.1.x | Templates, styles, scripts and Markdown support refinements |
+| 1.0.0 | First independent Pine theme release |
+
+**Current release: 1.3.2.** See the official release notes for feature details.
+
+## Open source and contributions
+
+Pine is released under the MIT license. Use, modify or redistribute the theme code while retaining its copyright and license notices. The theme license does not automatically grant rights to the demo blog's content or other author projects.
+
+- [Source code](https://github.com/dreamay/hexo-theme-pine)
+- [Issue tracker](https://github.com/dreamay/hexo-theme-pine/issues)
+- [Releases](https://github.com/dreamay/hexo-theme-pine/releases)
