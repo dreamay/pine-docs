@@ -48,6 +48,8 @@ Built-in interface labels are translated; site titles, post content, category an
 
 ## Collapsible category directory
 
+The collapse control sits beside Expand all in the directory header. When collapsed, a compact restore control stays on the left rail.
+
 On desktop, blog lists, posts and other pages with a category directory provide a collapse/expand button for the entire left sidebar. It is expanded by default, frees reading space when collapsed, and remembers the preference in the browser. Mobile navigation keeps its existing directory trigger.
 
 ## Article and site-wide views

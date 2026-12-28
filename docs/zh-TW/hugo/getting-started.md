@@ -1,4 +1,4 @@
-> 這裡是 Hugo 版 Pine，版本 1.3.6。Hexo 與 Hugo 獨立安裝，不混用配置和命令。
+> 這裡是 Hugo 版 Pine，版本 1.3.7。Hexo 與 Hugo 獨立安裝，不混用配置和命令。
 
 ## 先執行示例站
 建議 Hugo **0.158.0 或更高**；本主題使用官方 Hugo 0.173.1 標準版在 Linux 驗證。安裝 Hugo 請參考 [官方安裝說明](https://gohugo.io/installation/)。

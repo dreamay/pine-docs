@@ -13,6 +13,8 @@ article_tags, tag_nav and tag_pages control the theme UI; Hugo manages taxonomy 
 
 ## Collapsible category directory
 
+The collapse control sits beside Expand all in the directory header. When collapsed, a compact restore control stays on the left rail.
+
 On desktop, blog lists, posts and other pages with a category directory provide a collapse/expand button for the entire left sidebar. It is expanded by default, frees reading space when collapsed, and remembers the preference in the browser. Mobile navigation keeps its existing directory trigger.
 
 Project cards support an optional `intro_url` for a separate overview without changing the existing project link.

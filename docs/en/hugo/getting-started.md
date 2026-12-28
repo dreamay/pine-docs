@@ -1,4 +1,4 @@
-> Pine for Hugo 1.3.6 is a separate theme. Do not mix the Hexo and Hugo installation commands or configuration.
+> Pine for Hugo 1.3.7 is a separate theme. Do not mix the Hexo and Hugo installation commands or configuration.
 
 ## Preview the independent example site
 Use Hugo **0.158.0+**. Tested with the official Hugo 0.173.1 standard Linux binary. See the [Hugo installation instructions](https://gohugo.io/installation/).
