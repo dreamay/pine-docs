@@ -27,7 +27,7 @@ export const languages=[
   {id:'en',prefix:'en/',label:'English',ui:en,folder:'en'}
 ];
 
-export const hugoLinks={source:'https://github.com/dreamay/hugo-theme-pine',releases:'https://github.com/dreamay/hugo-theme-pine/releases',demo:'https://mxsong.com/'};
+export const hugoLinks={source:'https://github.com/dreamay/hugo-theme-pine',releases:'https://github.com/dreamay/hugo-theme-pine/releases',demo:'https://hugo.mxsong.com/'};
 const platformCN={platformChoice:'选择博客生成器',platformDescriptions:{hexo:'Node.js + Hexo，现有 Pine 技术博客主题。',hugo:'Hugo 原生 Go 模板，无需 Node.js，独立维护。'},initialSearch:'搜索当前 Hexo 文档。切换 Hugo 可搜索 Hugo 指南。'};
 const platformEN={platformChoice:'Choose your blog generator',platformDescriptions:{hexo:'Node.js + Hexo, the original Pine theme for technical blogs.',hugo:'Native Hugo Go templates, no Node.js required; independently maintained.'},initialSearch:'Search Hexo documentation. Switch to Hugo to search its guides.'};
 Object.assign(cn,platformCN,{footer:'Pine · Hexo 主题',heroDesc:'Pine 支持 Hexo 和 Hugo 两个独立版本。当前为 Hexo 版文档；可随时切换平台，找到正确的安装与配置指南。',heroName:'主题官方文档 · Hexo'});
