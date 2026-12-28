@@ -1,5 +1,5 @@
 import * as OpenCC from 'opencc-js';
-export const links={source:'https://github.com/dreamay/hexo-theme-pine',releases:'https://github.com/dreamay/hexo-theme-pine/releases',demo:'https://mxsong.com/'};
+export const links={source:'https://github.com/dreamay/hexo-theme-pine',releases:'https://github.com/dreamay/hexo-theme-pine/releases',demo:'https://hexo.mxsong.com/'};
 const cn={
   docName:'主题文档',fullName:'Pine 主题官方文档',docHome:'Pine 文档首页',skip:'跳到正文',search:'搜索文档',guide:'指南',config:'配置',demo:'官方演示站',github:'GitHub',theme:'切换明暗主题',nav:'展开导航',language:'选择语言',toc:'本页目录',directory:'文档目录',related:'相关链接',release:'版本发布',issues:'反馈问题',docs:'文档',anchor:'链接到本节',closeSearch:'关闭搜索',placeholder:'搜索配置、评论、部署…',keyword:'搜索文档关键词',initialSearch:'输入关键词可搜索所有文档。',searching:'正在搜索…',matches:'找到 {count} 个匹配条目',noMatch:'未找到匹配结果，请换个关键词。',unavailable:'搜索索引暂时不可用，请稍后重试或使用文档目录。',searchHint:'关闭搜索 · 本地搜索，不发送关键词',top:'返回顶部',copy:'复制',copyLabel:'复制代码',copied:'已复制',copyFail:'请手动复制',prev:'上一篇',next:'下一篇',notFoundTitle:'没有找到这个页面',notFoundDesc:'链接可能已经改变，试着搜索文档。',home:'回到首页',footer:'独立 Hexo 主题',license:'MIT 主题许可证',source:'源代码',stable:'开源主题 · 当前稳定版',heroName:'主题官方文档',tagline:'为知识积累而设计。',heroDesc:'独立 Hexo 主题，专注文档阅读和个人表达。从第一篇 Markdown 到长期维护的博客，快速找到你需要的一切。',start:'快速开始',viewGitHub:'查看 GitHub',pills:['静态部署','Markdown 优先','MIT 开源'],startHere:'从这里开始',fullReference:'完整配置索引',readGuide:'阅读指南',quickTitle:'简单安装，专心写作',quickDesc:'在已有 Hexo 项目中安装 Pine。配置和文章由自己的站点管理。',quickLink:'查看完整安装流程',forestAlt:'几何松林标志，象征持续积累的知识',homeDesc:'Pine Hexo 主题官方文档，安装配置、文章写作、部署和维护。',
   groups:[
@@ -27,7 +27,7 @@ export const languages=[
   {id:'en',prefix:'en/',label:'English',ui:en,folder:'en'}
 ];
 
-export const hugoLinks={source:'https://github.com/dreamay/hugo-theme-pine',releases:'https://github.com/dreamay/hugo-theme-pine/releases',demo:'https://hugo.mxsong.com/'};
+export const hugoLinks={source:'https://github.com/dreamay/hugo-theme-pine',releases:'https://github.com/dreamay/hugo-theme-pine/releases',demo:'https://mxsong.com/'};
 const platformCN={platformChoice:'选择博客生成器',platformDescriptions:{hexo:'Node.js + Hexo，现有 Pine 技术博客主题。',hugo:'Hugo 原生 Go 模板，无需 Node.js，独立维护。'},initialSearch:'搜索当前 Hexo 文档。切换 Hugo 可搜索 Hugo 指南。'};
 const platformEN={platformChoice:'Choose your blog generator',platformDescriptions:{hexo:'Node.js + Hexo, the original Pine theme for technical blogs.',hugo:'Native Hugo Go templates, no Node.js required; independently maintained.'},initialSearch:'Search Hexo documentation. Switch to Hugo to search its guides.'};
 Object.assign(cn,platformCN,{footer:'Pine · Hexo 主题',heroDesc:'Pine 支持 Hexo 和 Hugo 两个独立版本。当前为 Hexo 版文档；可随时切换平台，找到正确的安装与配置指南。',heroName:'主题官方文档 · Hexo'});

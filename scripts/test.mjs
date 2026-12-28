@@ -27,6 +27,19 @@ for(const lang of editions){
     }
   }
 
+  const demo=lang.platform==='hugo'?'https://mxsong.com/':'https://hexo.mxsong.com/';
+  const header=html.match(/<nav class="top-links"[^>]*>(.*?)<\/nav>/)?.[1]||'';
+  const sidebar=html.match(/<section class="sidebar-links"[^>]*>(.*?)<\/section>/)?.[1]||'';
+  assert.ok(header.includes('href="'+demo+'"'),'header demo link must match platform');
+  assert.ok(sidebar.includes('href="'+demo+'"'),'sidebar demo link must match platform');
+  assert.ok(html.includes('<a href="https://mxsong.com/">MXSONG</a>'),'author link must remain the main site');
+  if(!slug){
+    assert.ok(html.includes('class="outline-btn" href="'+demo+'"'),'homepage demo link must match platform');
+    const cards=[...html.matchAll(/<div class="guide-card platform-card"><div class="platform-card-top"><h3>(Hexo|Hugo)<\/h3>.*?<div class="platform-card-links">(.*?)<\/div>/g)];
+    assert.equal(cards.length,2);
+    for(const [,edition,card] of cards)assert.ok(card.includes('href="'+(edition==='Hugo'?'https://mxsong.com/':'https://hexo.mxsong.com/')+'"'),'platform card demo link must match '+edition);
+  }
+
   assert.match(html,/<button class="theme-toggle"/);
   assert.ok(html.includes('data-search-index="'+base+lang.prefix+'search-index.json"'));
   assert.ok(!html.includes('undefined'));
