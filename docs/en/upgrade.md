@@ -6,7 +6,7 @@ If Pine is installed in `themes/pine/`, fetch tags and switch to a published ver
 
 ```bash
 git -C themes/pine fetch --tags
-git -C themes/pine checkout v1.3.7
+git -C themes/pine checkout v1.3.8
 npm ci --prefix themes/pine
 npm ci
 npx hexo clean
@@ -28,6 +28,7 @@ Replace the example version with your intended release. If Pine is installed as 
 
 | Version | Main features |
 | --- | --- |
+| 1.3.8 | Use the complete footer on blog overview, tag lists and detail pages, and archives; retain optional site views, and wrap footer content according to the available width when the directory is expanded or collapsed. |
 | 1.3.7 | Move the whole-directory toggle to the sidebar heading; align footer spacing, recent-card order, tag tie-breaking, and built-in page labels. |
 | 1.3.6 | Add opt-in native site-wide views, independently configurable from article views and sharing one counting request; disabled by default. Other features and layout remain unchanged. Add a desktop category-sidebar collapse/expand toggle while preserving mobile navigation. Add optional project overview links. |
 | 1.3.5 | Align release metadata and documentation; add optional footer copyright text and URL, blank by default with no forced author attribution. Other features and layout are unchanged. |
@@ -40,7 +41,7 @@ Replace the example version with your intended release. If Pine is installed as 
 | 1.1.x | Templates, styles, scripts and Markdown support refinements |
 | 1.0.0 | First independent Pine theme release |
 
-**Current release: [1.3.7](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.7).** See the official release notes for feature details.
+**Current release: [1.3.8](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.8).** See the official release notes for feature details.
 
 ## Open source and contributions
 

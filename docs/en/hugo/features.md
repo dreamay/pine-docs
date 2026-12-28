@@ -11,6 +11,8 @@ article_tags, tag_nav and tag_pages control the theme UI; Hugo manages taxonomy 
 
 `params.pageview.enable` controls article views; `params.pageview.site_enable` (new in 1.3.6) controls the site-wide footer counter. They are independent and disabled by default. When enabled, article and site views share a real third-party PV request, with at most one report per real content page visit and separate statistics per domain. Failures show unavailable without preventing reading.
 
+Use the complete footer on blog overview, tag lists and detail pages, and archives; retain optional site views, and wrap footer content according to the available width when the directory is expanded or collapsed.
+
 ## Collapsible category directory
 
 The collapse control sits beside Expand all in the directory header. When collapsed, a compact restore control stays on the left rail.

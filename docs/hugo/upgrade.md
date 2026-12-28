@@ -1,13 +1,14 @@
 ## 独立版本
 Hugo Pine 1.3.4 是与 Hexo Pine 1.3.4 对齐的独立 Hugo 首版；两者独立维护，已有 Hexo 站点不受影响。查看 [Hugo 版本发布](https://github.com/dreamay/hugo-theme-pine/releases)。
-当前版本：[1.3.7](https://github.com/dreamay/hugo-theme-pine/releases/tag/v1.3.7)。目录整栏按钮移至左侧目录区；统一页脚间距、近期文章卡片顺序、标签同数排序与内置页面标题。
-上一版本：[1.3.6](https://github.com/dreamay/hugo-theme-pine/releases/tag/v1.3.6)。新增原生可选全站访问量，与文章阅读量独立开关、共用一次访问计数请求，默认关闭。保留其他功能及布局。新增桌面左侧分类目录收起／展开，保留移动端目录交互。 增加可选项目简介链接。
+当前版本：[1.3.8](https://github.com/dreamay/hugo-theme-pine/releases/tag/v1.3.8)。完整页脚覆盖博客概览、标签（含详情）与归档，保留可选全站访问量；页脚根据目录展开或折叠后的内容宽度自动换行。
+上一版本：[1.3.7](https://github.com/dreamay/hugo-theme-pine/releases/tag/v1.3.7)。目录整栏按钮移至左侧目录区；统一页脚间距、近期文章卡片顺序、标签同数排序与内置页面标题。
+更早版本：[1.3.6](https://github.com/dreamay/hugo-theme-pine/releases/tag/v1.3.6)。新增原生可选全站访问量，与文章阅读量独立开关、共用一次访问计数请求，默认关闭。保留其他功能及布局。新增桌面左侧分类目录收起／展开，保留移动端目录交互。 增加可选项目简介链接。
 
 ## 升级步骤
 备份网站配置及 Markdown，阅读目标版本说明。若以 Git 子模块安装，在主题目录拉取并切换到明确发布的版本，然后提交站点的子模块指针。例如在目标版本发布后执行：
 ```bash
 git -C themes/hugo-theme-pine fetch --tags
-git -C themes/hugo-theme-pine checkout v1.3.7
+git -C themes/hugo-theme-pine checkout v1.3.8
 hugo server
 hugo --minify
 ```

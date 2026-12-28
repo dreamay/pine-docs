@@ -64,6 +64,8 @@ pageview:
 
 The switches are independent: `pageview.enable` displays article views, and `pageview.site_enable` (new in 1.3.6) shows total site views beside the footer copyright. When site views are enabled, each real content-page visit reports once; article and site counts share that request. Counts represent PV, not unique visitors; domains count separately. A service failure displays unavailable without preventing reading. No paid API key is required, and third-party availability is not guaranteed.
 
+Use the complete footer on blog overview, tag lists and detail pages, and archives; retain optional site views, and wrap footer content according to the available width when the directory is expanded or collapsed.
+
 ## Sharing posts
 
 Use the share button or copy the link at the bottom of an article. Browser-native capabilities and fallbacks use the configured canonical site URL.
