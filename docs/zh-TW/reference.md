@@ -46,7 +46,7 @@
 
 | 欄位 | 預設 | 用途 |
 | --- | --- | --- |
-| `projects` | [] | 專案列表：name、description、url、tags |
+| `projects` | [] | 專案列表：name、description、url、tags、intro_url |
 | `project_categories` | [] | 專案專題分類 |
 | `projects_title` | 空 | 專案頁標題 |
 | `projects_intro` | 空 | 專案頁簡介 |
@@ -65,7 +65,8 @@
 | `comments.repo_id` | 空 | Giscus 倉庫 ID |
 | `comments.category` | Announcements | Discussions 分類名稱 |
 | `comments.category_id` | 空 | Discussions 分類 ID |
-| `pageview.enable` | false | 第三方真實訪問計數 |
+| `pageview.enable` | false | 單篇文章閱讀量（真實第三方 PV） |
+| `pageview.site_enable` | false | 全站瀏覽量（1.3.6；頁尾真實 PV） |
 | `markdown.footnotes` | true | 腳註 |
 | `markdown.math` | true | 數學公式 |
 | `markdown.mermaid` | true | Mermaid 圖表 |

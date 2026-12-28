@@ -91,6 +91,7 @@ projects:
   - name: My Tool
     description: 一个简单的工具
     url: https://github.com/example/tool
+    intro_url: /projects/my-tool/
     tags: [JavaScript, 开源]
 friends:
   - name: 朋友的博客
@@ -104,6 +105,8 @@ resources:
 ```
 
 项目按配置顺序展示，友链可指定网站图标；资源独立展示。主题不会默认展示安装者无关的项目和联系方式。项目专题使用现有分类名称。
+
+每个项目可选配置 `intro_url`（1.3.6 新增），可指向站点内独立简介页或 HTTP(S) 链接。填写后在「查看项目」左边显示「项目简介」，不填时保持原项目卡片。
 
 ## 完整配置对照
 

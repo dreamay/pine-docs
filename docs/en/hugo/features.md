@@ -8,3 +8,11 @@ color_mode: false forces light mode; otherwise the far-right header control reme
 Use defaultContentLanguage: zh-cn, zh-tw or en, with locale: zh-CN, zh-TW or en-US. The interface changes; article texts and custom site values remain unchanged.
 ## Tags and pageviews
 article_tags, tag_nav and tag_pages control the theme UI; Hugo manages taxonomy routes. Pageviews are optional third-party counts, not unique readers, and are off by default.
+
+`params.pageview.enable` controls article views; `params.pageview.site_enable` (new in 1.3.6) controls the site-wide footer counter. They are independent and disabled by default. When enabled, article and site views share a real third-party PV request, with at most one report per real content page visit and separate statistics per domain. Failures show unavailable without preventing reading.
+
+## Collapsible category directory
+
+On desktop, blog lists, posts and other pages with a category directory provide a collapse/expand button for the entire left sidebar. It is expanded by default, frees reading space when collapsed, and remembers the preference in the browser. Mobile navigation keeps its existing directory trigger.
+
+Project cards support an optional `intro_url` for a separate overview without changing the existing project link.

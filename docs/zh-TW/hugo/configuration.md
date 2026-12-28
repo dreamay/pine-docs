@@ -37,6 +37,7 @@ params:
     - name: 示例專案
       description: 一個開源專案
       url: https://example.org/
+      intro_url: /projects/my-tool/
       tags: [Hugo, Go]
   friends:
     - name: 朋友的部落格
@@ -63,3 +64,5 @@ params:
   footer_copyright: "© 2026 Your Name"
   footer_copyright_url: "https://example.org/"
 ```
+
+每個專案可選設定 `intro_url`（1.3.6 新增），可指向站點內獨立簡介頁或 HTTP(S) 連結。填寫後在「檢視專案」左側顯示「專案簡介」，不填時保持原專案卡片。

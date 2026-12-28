@@ -91,6 +91,7 @@ projects:
   - name: My Tool
     description: A simple tool
     url: https://github.com/example/tool
+    intro_url: /projects/my-tool/
     tags: [JavaScript, Open Source]
 friends:
   - name: A friend's blog
@@ -104,6 +105,8 @@ resources:
 ```
 
 Projects follow the configured order. Friend links may have icons, and technical resources are displayed separately. Pine does not automatically copy the demo site's projects or contact details into your installation. Project topics refer to existing category names.
+
+Each project may optionally set `intro_url` (new in 1.3.6) to an independent page within the site or an HTTP(S) URL. When set, a Project overview link appears to the left of the existing project link. Omit it to keep the existing card unchanged.
 
 ## All configuration fields
 

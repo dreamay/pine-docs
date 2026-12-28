@@ -24,7 +24,9 @@
 | tag_exclude | []，隐藏指定标签 |
 | color_mode / back_to_top / search_full_text | true |
 | projects / friends / resources | 项目、友链和资源卡片 |
+| projects[].intro_url | 每个项目可选配置 `intro_url`（1.3.6 新增），可指向站点内独立简介页或 HTTP(S) 链接。填写后在「查看项目」左边显示「项目简介」，不填时保持原项目卡片。 |
 | comments.enable / guestbook.enable / pageview.enable | false |
+| pageview.site_enable | false; 全站访问量（1.3.6；页脚真实 PV） |
 | markdown.math / markdown.mermaid | false |
 | noindex | false |
 完整字段与结构见 [主题默认 hugo.yaml](https://github.com/dreamay/hugo-theme-pine/blob/main/hugo.yaml)。请在站点配置中合并所需 params，而不是覆盖主题文件。

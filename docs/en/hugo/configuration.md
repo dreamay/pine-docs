@@ -27,6 +27,7 @@ params:
     - name: My project
       description: An open-source project
       url: https://example.org/
+      intro_url: /projects/my-tool/
       tags: [Hugo, Go]
   friends: []
   resources:
@@ -47,3 +48,5 @@ params:
   footer_copyright: "© 2026 Your Name"
   footer_copyright_url: "https://example.org/"
 ```
+
+Each project may optionally set `intro_url` (new in 1.3.6) to an independent page within the site or an HTTP(S) URL. When set, a Project overview link appears to the left of the existing project link. Omit it to keep the existing card unchanged.

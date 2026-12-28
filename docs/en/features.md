@@ -46,17 +46,24 @@ Common aliases such as `en-US`, `zh-Hant` and `zh-HK` resolve to built-in langua
 
 Built-in interface labels are translated; site titles, post content, category and tag names and custom descriptions remain unchanged. Leave custom title fields empty to use theme translations.
 
-## Pageviews
+## Collapsible category directory
 
-Pageviews are off by default. Enable in `_config.pine.yml`:
+On desktop, blog lists, posts and other pages with a category directory provide a collapse/expand button for the entire left sidebar. It is expanded by default, frees reading space when collapsed, and remembers the preference in the browser. Mobile navigation keeps its existing directory trigger.
+
+## Article and site-wide views
+
+Both counters are disabled by default. Enable either in `_config.pine.yml`:
 
 ```yaml
 pageview:
   enable: true
+  site_enable: true
 ```
 
-The feature calls a third-party, Busuanzi-compatible counting service. Counts represent page visits rather than unique people; each domain is normally counted separately. On failure an unavailable notice is displayed and the article remains readable. No paid API key is needed and long-term service availability is not guaranteed.
+The switches are independent: `pageview.enable` displays article views, and `pageview.site_enable` (new in 1.3.6) shows total site views beside the footer copyright. When site views are enabled, each real content-page visit reports once; article and site counts share that request. Counts represent PV, not unique visitors; domains count separately. A service failure displays unavailable without preventing reading. No paid API key is required, and third-party availability is not guaranteed.
 
 ## Sharing posts
 
 Use the share button or copy the link at the bottom of an article. Browser-native capabilities and fallbacks use the configured canonical site URL.
+
+Project cards support an optional `intro_url` for a separate overview without changing the existing project link.

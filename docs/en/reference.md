@@ -46,7 +46,7 @@ These fields come from Pine's public defaults. Set overrides in the site root `_
 
 | Field | Default | Purpose |
 | --- | --- | --- |
-| `projects` | [] | Projects: name, description, url, tags |
+| `projects` | [] | Projects: name, description, url, tags, intro_url |
 | `project_categories` | [] | Project topic categories |
 | `projects_title` | empty | Projects page title |
 | `projects_intro` | empty | Projects introduction |
@@ -65,7 +65,8 @@ These fields come from Pine's public defaults. Set overrides in the site root `_
 | `comments.repo_id` | empty | Giscus repository ID |
 | `comments.category` | Announcements | Discussion category name |
 | `comments.category_id` | empty | Discussion category ID |
-| `pageview.enable` | false | Third-party pageview count |
+| `pageview.enable` | false | Third-party article pageviews (PV) |
+| `pageview.site_enable` | false | Site-wide pageviews (1.3.6; footer) |
 | `markdown.footnotes` | true | Footnotes |
 | `markdown.math` | true | Math formulas |
 | `markdown.mermaid` | true | Mermaid diagrams |

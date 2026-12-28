@@ -24,7 +24,7 @@ Pine uses Giscus and GitHub authentication. Visitors must sign in with GitHub. C
 
 ## Why are pageviews unavailable?
 
-Pageviews rely on a third-party counting API, so an unavailable service or network error shows a notice without preventing reading. Disable with `pageview.enable: false` if you do not need statistics.
+Pageviews rely on a third-party counting API, so an unavailable service or network error shows a notice without preventing reading. Disable both `pageview.enable` and `pageview.site_enable` if you do not need statistics.
 
 ## Why do styles or images return 404 after deployment?
 

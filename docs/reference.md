@@ -46,7 +46,7 @@
 
 | 字段 | 默认 | 用途 |
 | --- | --- | --- |
-| `projects` | [] | 项目列表：name、description、url、tags |
+| `projects` | [] | 项目列表：name、description、url、tags、intro_url |
 | `project_categories` | [] | 项目专题分类 |
 | `projects_title` | 空 | 项目页标题 |
 | `projects_intro` | 空 | 项目页简介 |
@@ -65,7 +65,8 @@
 | `comments.repo_id` | 空 | Giscus 仓库 ID |
 | `comments.category` | Announcements | Discussions 分类名称 |
 | `comments.category_id` | 空 | Discussions 分类 ID |
-| `pageview.enable` | false | 第三方真实访问计数 |
+| `pageview.enable` | false | 单篇文章阅读量（真实第三方 PV） |
+| `pageview.site_enable` | false | 全站访问量（1.3.6；页脚真实 PV） |
 | `markdown.footnotes` | true | 脚注 |
 | `markdown.math` | true | 数学公式 |
 | `markdown.mermaid` | true | Mermaid 图表 |
