@@ -1,4 +1,4 @@
-> 這裡是 Hugo 版 Pine，版本 1.3.9。Hexo 與 Hugo 獨立安裝，不混用配置和命令。
+> 這裡是 Hugo 版 Pine，版本 1.3.10。Hexo 與 Hugo 獨立安裝，不混用配置和命令。
 
 ## 先執行示例站
 建議 Hugo **0.158.0 或更高**；本主題使用官方 Hugo 0.173.1 標準版在 Linux 驗證。安裝 Hugo 請參考 [官方安裝說明](https://gohugo.io/installation/)。
@@ -17,7 +17,7 @@ hugo new site my-blog --format yaml
 cd my-blog
 git init
 git submodule add https://github.com/dreamay/hugo-theme-pine.git themes/hugo-theme-pine
-git -C themes/hugo-theme-pine checkout v1.3.9
+git -C themes/hugo-theme-pine checkout v1.3.10
 ```
 
 把示例站檔案複製到新站點（新站點中沒有舊文章時）：

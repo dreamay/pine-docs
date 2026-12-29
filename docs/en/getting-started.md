@@ -21,7 +21,7 @@ npm ci --prefix themes/pine
 npm install hexo-renderer-ejs
 ```
 
-For a reproducible installation, run `git -C themes/pine checkout v1.3.9` after cloning and before installing the dependencies. See [GitHub Releases](https://github.com/dreamay/hexo-theme-pine/releases) for published versions.
+For a reproducible installation, run `git -C themes/pine checkout v1.3.10` after cloning and before installing the dependencies. See [GitHub Releases](https://github.com/dreamay/hexo-theme-pine/releases) for published versions.
 
 ## 3. Enable the theme
 

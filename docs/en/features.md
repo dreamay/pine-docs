@@ -85,3 +85,5 @@ Reading time is estimated from raw Markdown, not measured reader activity. An up
 ## RSS subscriptions
 
 The complete footer includes an RSS link and the page head exposes feed autodiscovery. The Hexo edition natively generates the public-post feed at `/index.xml`, without an extra RSS plugin. For a site deployed under a subpath, the feed URL follows its base path. Feed items may contain summaries; full article bodies are not guaranteed.
+
+Since 1.3.10: Name-sorted tags, separate article metadata and tags, an RSS link beside the footer credits with spacing, scoped metadata styles to fix syntax-highlighting collisions, and refreshed stylesheet caching.
