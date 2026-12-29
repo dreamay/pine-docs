@@ -55,6 +55,12 @@ params:
 
 `tag_nav: false` 隐藏顶部标签菜单，`tag_pages: false` 关闭主题标签浏览入口，`article_tags: false` 隐藏文章标签。Hugo 自身的 taxonomy 路由需要通过 Hugo taxonomies/disableKinds 配置控制；`tag_exclude` 仅影响主题显示，不更改文章 metadata。Sitemap 由 Hugo 生成；不希望某页进入 sitemap 时使用 Hugo front matter `sitemap: {disable: true}`，同时可设 `noindex: true`。
 
+## 文章展示与顺序
+
+默认按界面语言对分类名称排序（简体中文按拼音），未分类放在最后；组内文章按发布时间倒序。已有 `group_order` 与 `article_order` 可以覆盖默认顺序。
+
+最近更新按发布时间从新到旧展示，包含符合排序的置顶文章；置顶区单独保留。文章卡片优先显示填写的 description，未填写时回退正文摘要；卡片保持统一尺寸。
+
 ## 可选页脚版权
 
 在站点配置中设置 `footer_copyright` 为你自己的版权声明，并可选设置 `footer_copyright_url`。默认两项为空，不强制显示主题作者归属。仅设置文字时显示为普通文本；同时设置网址时可点击。

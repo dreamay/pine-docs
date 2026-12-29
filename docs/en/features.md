@@ -12,6 +12,8 @@ search_full_text: true
 
 Full-text search is enabled by default. Set this to `false` to keep title-only filtering. To exclude the body of a public post from the full-text index, set `search: false` in its front matter; its title remains in the directory. This is not access control: the article HTML is still public.
 
+Since 1.3.9, the search button in the header is available on every page and reuses the existing local search. While the index is loading, it shows a searching state rather than a premature no-results message.
+
 ## Light and dark appearance
 
 Pine 1.3.2 adds an appearance button in the header. The first visit uses light mode; choose dark mode with the toggle. The browser remembers the choice for the current domain and Giscus follows the selected appearance. From 1.3.3 the appearance toggle is the rightmost header control, following the Pine badge. Its switching and preference behavior are unchanged.
@@ -50,7 +52,7 @@ Built-in interface labels are translated; site titles, post content, category an
 
 The collapse control sits beside Expand all in the directory header. When collapsed, a compact restore control stays on the left rail.
 
-On desktop, blog lists, posts and other pages with a category directory provide a collapse/expand button for the entire left sidebar. It is expanded by default, frees reading space when collapsed, and remembers the preference in the browser. Mobile navigation keeps its existing directory trigger.
+On desktop, blog lists, posts and other pages with a category directory provide a collapse/expand button for the entire left sidebar. It is expanded by default, frees reading space when collapsed, and remembers the preference in the browser. On mobile, a compact header opens an independent navigation drawer. Close it with the close button, by tapping the backdrop, or by pressing Escape; keyboard navigation is supported. Articles have a separate TOC control, distinct from site navigation.
 
 ## Article and site-wide views
 
@@ -64,6 +66,8 @@ pageview:
 
 The switches are independent: `pageview.enable` displays article views, and `pageview.site_enable` (new in 1.3.6) shows total site views beside the footer copyright. When site views are enabled, each real content-page visit reports once; article and site counts share that request. Counts represent PV, not unique visitors; domains count separately. A service failure displays unavailable without preventing reading. No paid API key is required, and third-party availability is not guaranteed.
 
+Counting requests have a 5-second POST timeout and, when necessary, a GET fallback limited to 2 seconds. Valid values, including zero, are displayed as reported. A failed count is shown as unavailable rather than invented.
+
 Use the complete footer on blog overview, tag lists and detail pages, and archives; retain optional site views, and wrap footer content according to the available width when the directory is expanded or collapsed.
 
 ## Sharing posts
@@ -71,3 +75,13 @@ Use the complete footer on blog overview, tag lists and detail pages, and archiv
 Use the share button or copy the link at the bottom of an article. Browser-native capabilities and fallbacks use the configured canonical site URL.
 
 Project cards support an optional `intro_url` for a separate overview without changing the existing project link.
+
+## Home cards and reading
+
+Recent updates are ordered newest first by publication date, including pinned posts that qualify; the separate pinned section remains. Article cards prefer the supplied `description`, falling back to a body excerpt, and maintain equal card sizing.
+
+Reading time is estimated from raw Markdown, not measured reader activity. An update date appears only when a genuinely explicit value differs from the publication date (`updated`), never merely because a site was built or a file timestamp changed. The current TOC entry stays clearly highlighted in dark mode; code blocks scroll horizontally, and unlinked article images open their actual original image while existing image links are preserved.
+
+## RSS subscriptions
+
+The complete footer includes an RSS link and the page head exposes feed autodiscovery. The Hexo edition natively generates the public-post feed at `/index.xml`, without an extra RSS plugin. For a site deployed under a subpath, the feed URL follows its base path. Feed items may contain summaries; full article bodies are not guaranteed.

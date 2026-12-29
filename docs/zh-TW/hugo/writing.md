@@ -15,6 +15,10 @@ draft: false
 
 分類用於左側目錄，第一項作為 Pine 的目錄分組；Hugo 自身仍支援多個分類。標籤可以跨分類。推薦使用穩定的 slug，釋出後不要隨意修改路徑。預設按時間倒序，並支援主題引數 `group_order`、`article_order`、`pinned_articles`、`pinned_limit` 和 `recent_limit`。置頂既可用 `pin: true`，也可用正整數（優先順序高者在前）。
 
+預設按介面語言對分類名稱排序（簡體中文按拼音），未分類放在最後；組內文章按發布時間倒序。已有 `group_order` 與 `article_order` 可以覆蓋預設順序。
+
+寫作時可新增 `description` 作為首頁文章卡片的摘要，並用 `lastmod` 明確記錄文章更新時間。只有與 `date` 不同時才顯示更新時間；閱讀時長由原始 Markdown 估算。
+
 Markdown 由 Hugo Goldmark 原生渲染，支援標準 Markdown、程式碼塊、表格、任務列表、圖片、連結、腳註。圖片可放在 `static/images/` 或 Hugo Page Bundle 中。Hugo 的原生連結、bundle、aliases 和 permalinks 規則可獨立配置；不自動遷移舊 Hexo 路由或評論歷史。原始 Markdown 不需要部署。
 
 ## 可選數學公式與 Mermaid

@@ -14,6 +14,10 @@ draft: false
 The first category is the Pine directory group. Tags cross category boundaries. Both `pin: true` and positive numeric priority are supported; ordered post and group preferences are available. Use stable slugs and Hugo aliases/permalinks for migrations.
 
 
+By default, category names sort according to the interface locale (pinyin for Simplified Chinese), with uncategorized last; posts within each group sort newest first by publication date. The existing `group_order` and `article_order` settings override these defaults.
+
+Use `description` for the article-card excerpt, and optionally set `lastmod` to record a genuine update. The update date is displayed only when it differs from `date`; reading time is estimated from raw Markdown.
+
 ## Markdown and media
 Hugo Goldmark renders Markdown, code blocks, tables, tasks, images, links and footnotes. Put images in static/images/ or use Hugo page bundles. Use stable slugs, aliases and permalinks when migrating. The publisher only needs the generated public directory.
 ## Math and diagrams

@@ -42,6 +42,10 @@ pinned_articles: [mysql-notes]
 - `tag_nav: false` 僅隱藏頂部標籤選單；`tag_pages: false` 關閉標籤詳情及彙總；`article_tags: false` 隱藏文章標籤。
 - 置頂既可在主題配置中按 slug 定序，也可在單篇文章的 Front Matter 中用 `pin: true` 或正數設定優先順序。顯式列表優先，其他置頂按數值排序。
 
+預設按介面語言對分類名稱排序（簡體中文按拼音），未分類放在最後；組內文章按發布時間倒序。已有 `group_order` 與 `article_order` 可以覆蓋預設順序。
+
+寫作時可新增 `description` 作為首頁文章卡片的摘要，並用 `updated` 明確記錄文章更新時間。只有與 `date` 不同時才顯示更新時間；閱讀時長由原始 Markdown 估算。
+
 ## Markdown 與程式碼
 
 Pine 配合 Hexo 的預設 Marked 渲染器，支援常規 Markdown、GFM 表格、任務列表、程式碼塊和圖片。章節目錄從渲染後的標題自動提取。

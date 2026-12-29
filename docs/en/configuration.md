@@ -57,6 +57,10 @@ pinned_articles: [mysql-notes]
 
 Categories, posts and featured topics prioritize the configured order; remaining posts retain the default ordering. Pinned and recent limits accept integers from 3 to 6; both default to 6. Pin posts by slug, or use `pin` in front matter.
 
+By default, category names sort according to the interface locale (pinyin for Simplified Chinese), with uncategorized last; posts within each group sort newest first by publication date. The existing `group_order` and `article_order` settings override these defaults.
+
+Recent updates are ordered newest first by publication date, including pinned posts that qualify; the separate pinned section remains. Article cards prefer the supplied description, falling back to a body excerpt, and maintain equal card sizing.
+
 ## Pages and navigation
 
 | Page | Default route |

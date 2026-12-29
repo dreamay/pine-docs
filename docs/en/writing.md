@@ -42,6 +42,10 @@ pinned_articles: [mysql-notes]
 - `tag_nav: false` hides only the main tag menu; `tag_pages: false` disables the tag index and detail pages; `article_tags: false` hides tags on posts.
 - Pin posts using a slug list in the theme config, or `pin: true` or a positive numeric priority in a post's front matter. The explicit list takes priority, followed by other pinned posts sorted by number.
 
+By default, category names sort according to the interface locale (pinyin for Simplified Chinese), with uncategorized last; posts within each group sort newest first by publication date. The existing `group_order` and `article_order` settings override these defaults.
+
+Use `description` for the article-card excerpt, and optionally set `updated` to record a genuine update. The update date is displayed only when it differs from `date`; reading time is estimated from raw Markdown.
+
 ## Markdown and code
 
 Pine uses Hexo's default Marked renderer and supports standard Markdown, GFM tables, task lists, code blocks and images. The section table of contents is generated from rendered headings.

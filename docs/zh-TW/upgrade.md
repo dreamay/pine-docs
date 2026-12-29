@@ -6,7 +6,7 @@
 
 ```bash
 git -C themes/pine fetch --tags
-git -C themes/pine checkout v1.3.8
+git -C themes/pine checkout v1.3.9
 npm ci --prefix themes/pine
 npm ci
 npx hexo clean
@@ -28,6 +28,7 @@ npx hexo server
 
 | 版本 | 主要內容 |
 | --- | --- |
+| 1.3.9 | 全站頂欄搜尋、行動導航與獨立文章目錄、首頁卡片與最近更新最佳化、RSS 訂閱、閱讀時間及真實更新時間、圖片與程式碼閱讀體驗、瀏覽量逾時回退及分類排序。 |
 | 1.3.8 | 完整頁尾涵蓋部落格概覽、標籤（含詳情）與歸檔，保留選用全站瀏覽量；頁尾依目錄展開或收合後的內容寬度自動換行。 |
 | 1.3.7 | 目錄整欄按鈕移至左側目錄區；統一頁尾間距、近期文章卡片順序、標籤同數排序與內建頁面標題。 |
 | 1.3.6 | 新增原生選用全站瀏覽量，與文章閱讀量獨立開關、共用一次訪問計數請求，預設關閉。保留其他功能與版面配置。 新增桌面左側分類目錄收起／展開，保留行動端目錄互動。 增加選用專案簡介連結。 |
@@ -41,7 +42,7 @@ npx hexo server
 | 1.1.x | 模板、樣式、前端指令碼與 Markdown 支援改進 |
 | 1.0.0 | 獨立 Pine 主題正式釋出 |
 
-**當前版本：[1.3.8](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.8)。** 更多內容請檢視正式發行說明。
+**當前版本：[1.3.9](https://github.com/dreamay/hexo-theme-pine/releases/tag/v1.3.9)。** 更多內容請檢視正式發行說明。
 
 ## 開源與貢獻
 

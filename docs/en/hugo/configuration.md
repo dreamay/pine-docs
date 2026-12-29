@@ -39,6 +39,12 @@ Select `defaultContentLanguage: zh-cn`, `zh-tw` or `en` (and matching locale). I
 
 The text search index is generated from rendered public posts and fetched only when searching. Queries run locally in the browser. `search_full_text: false` limits search to titles; `search: false`, `noindex: true`, `hidden: true` and drafts are excluded from full-text indexing. Directory titles of intentionally published posts may still be visible. Tag controls affect theme UI; Hugo taxonomies and sitemap settings remain native Hugo configuration.
 
+## Post display and order
+
+By default, category names sort according to the interface locale (pinyin for Simplified Chinese), with uncategorized last; posts within each group sort newest first by publication date. The existing `group_order` and `article_order` settings override these defaults.
+
+Recent updates are ordered newest first by publication date, including pinned posts that qualify; the separate pinned section remains. Article cards prefer the supplied description, falling back to a body excerpt, and maintain equal card sizing.
+
 ## Optional footer copyright
 
 Set `footer_copyright` to your own copyright notice and optionally set `footer_copyright_url`. Both default to empty, with no mandatory theme author attribution. Text alone renders as plain text; setting a URL makes it clickable.

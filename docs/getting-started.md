@@ -21,7 +21,7 @@ npm ci --prefix themes/pine
 npm install hexo-renderer-ejs
 ```
 
-如需固定版本，可在克隆之后先执行 `git -C themes/pine checkout v1.3.8`，再安装依赖。正式版本请以 [GitHub Releases](https://github.com/dreamay/hexo-theme-pine/releases) 为准。
+如需固定版本，可在克隆之后先执行 `git -C themes/pine checkout v1.3.9`，再安装依赖。正式版本请以 [GitHub Releases](https://github.com/dreamay/hexo-theme-pine/releases) 为准。
 
 ## 3. 启用主题
 
